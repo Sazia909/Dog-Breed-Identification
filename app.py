@@ -7,7 +7,7 @@ import pandas as pd
 labels = pd.read_csv("labels.csv")
 class_names = sorted(labels["breed"].unique())
 
-model = tf.keras.models.load_model("model/dog_breed_model.keras")
+model = tf.keras.models.load_model("dog_breed_model.keras")
 
 st.title("🐶 Dog Breed Identifier")
 
@@ -22,4 +22,5 @@ if uploaded_file:
     breed = class_names[np.argmax(pred)]
 
     st.write("Predicted Breed:", breed)
+
 
