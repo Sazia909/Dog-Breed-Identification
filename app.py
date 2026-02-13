@@ -2,6 +2,10 @@ import tensorflow as tf
 import numpy as np
 from tensorflow.keras.preprocessing import image
 import streamlit as st
+import pandas as pd
+
+labels = pd.read_csv("labels.csv")
+class_names = sorted(labels["breed"].unique())
 
 model = tf.keras.models.load_model("model/dog_breed_model.keras")
 
@@ -15,6 +19,7 @@ if uploaded_file:
     img = np.expand_dims(img, axis=0)
 
     pred = model.predict(img)
-    breed = list(model.class_names)[np.argmax(pred)]
+    breed = class_names[np.argmax(pred)]
 
     st.write("Predicted Breed:", breed)
+
